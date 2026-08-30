@@ -8,12 +8,12 @@ import { Filters } from "../Filters";
 import Pagination from "@mui/material/Pagination";
 import { PAGE_LIMIT } from "../../utils/util";
 
-const ExpenseActions = ({ incomeId }: { incomeId: string }) => {
+const ExpenseActions = ({ expenseId }: { expenseId: string }) => {
   const navigate = useNavigate();
   return (
     <TableActions
       onDelete={() => {}}
-      onEdit={() => navigate(`/income/update/${incomeId}`)}
+      onEdit={() => navigate(`/expense/update/${expenseId}`)}
     />
   );
 };
@@ -42,7 +42,7 @@ const columns: Column<IExpense>[] = [
   {
     id: "actions",
     label: "Actions",
-    render: (expense) => <ExpenseActions incomeId={expense._id} />,
+    render: (expense) => <ExpenseActions expenseId={expense._id} />,
   },
 ];
 

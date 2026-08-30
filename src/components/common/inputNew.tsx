@@ -67,12 +67,7 @@ export const CustomInput = (props: CustomInputProps) => {
       >
         {label}
       </InputLabel>
-      <BootstrapInput
-        required={required}
-        error={error}
-        disableUnderline
-        {...rest}
-      />
+      <BootstrapInput error={error} disableUnderline {...rest} />
       {errorText ? (
         <FormHelperText
           sx={{

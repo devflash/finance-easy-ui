@@ -1,9 +1,7 @@
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
+import Button, { ButtonProps } from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
-import { useFormContext } from "../../hooks/useFormContext";
-import { FormState } from "../../hooks/useForm";
-import { IFormContext } from "./form";
+
 type ButtonProp = {
   isPrimary?: boolean;
 };
@@ -11,43 +9,31 @@ type ButtonProp = {
 type FormActionButtonProps<T> = {
   submitBtnLabel?: string;
   cancelBtnLabel?: string;
-  submitBtnClick?: (
-    formState: FormState<T>,
-    validation: IFormContext<T>["validation"]
-  ) => void;
   cancelBtnClick?: () => void;
-  render?: (
-    formState: FormState<T>,
-    validation: IFormContext<T>["validation"]
-  ) => JSX.Element;
+  disabled?: boolean;
+  loading?: boolean;
 };
 
-const CustomButton = styled(Button)<ButtonProp>(({ theme, isPrimary }) => ({
-  flex: "1",
-  border: "1px solid black",
-  maxWidth: "200px",
-  ...(isPrimary && {
-    backgroundColor: theme.palette.primary.main,
-    color: isPrimary && theme.palette.primary.contrastText,
+const CustomButton = styled(Button)<ButtonProp & ButtonProps>(
+  ({ theme, isPrimary }) => ({
+    flex: "1",
+    border: "1px solid black",
+    maxWidth: "200px",
+    ...(isPrimary && {
+      backgroundColor: theme.palette.primary.main,
+      color: isPrimary && theme.palette.primary.contrastText,
+    }),
+    [theme.breakpoints.down("md")]: {
+      maxWidth: "100%",
+      width: "100%",
+      marginBottom: "1rem",
+    },
   }),
-  [theme.breakpoints.down("md")]: {
-    maxWidth: "100%",
-    width: "100%",
-    marginBottom: "1rem",
-  },
-}));
+);
 
 export const FormActions = <T,>(props: FormActionButtonProps<T>) => {
-  const {
-    submitBtnLabel,
-    submitBtnClick,
-    cancelBtnClick,
-    cancelBtnLabel = "Cancel",
-  } = props;
-  const { formState, validation } = useFormContext<T>();
-  if (props.render) {
-    return props.render(formState, validation);
-  }
+  const { submitBtnLabel, cancelBtnClick, cancelBtnLabel = "Cancel" } = props;
+
   return (
     <Box
       sx={(theme) => ({
@@ -64,7 +50,9 @@ export const FormActions = <T,>(props: FormActionButtonProps<T>) => {
       <CustomButton onClick={cancelBtnClick}>{cancelBtnLabel}</CustomButton>
       <CustomButton
         isPrimary
-        onClick={() => submitBtnClick?.(formState, validation)}
+        type="submit"
+        disabled={props.disabled}
+        loading={props.loading}
       >
         {submitBtnLabel}
       </CustomButton>

@@ -58,6 +58,10 @@ export const router = createBrowserRouter([
         element: <CreatePage type="expense" action="CREATE" />,
       },
       {
+        path: "/expense/update/:expenseId",
+        element: <CreatePage type="expense" action="UPDATE" />,
+      },
+      {
         path: "/saving/create",
         element: <CreatePage type="saving" action="CREATE" />,
       },

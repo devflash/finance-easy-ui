@@ -18,6 +18,7 @@ import { useGetExpenseById } from "../../hooks/expense/useGetExpenseById";
 import { useParams } from "react-router-dom";
 import { useGetPaymentMethods } from "../../hooks/profile/useGetPaymentMethods";
 import { categories } from "../../utils/util";
+import { useForm } from "@tanstack/react-form";
 
 type CreateExpenseProps = { action: "CREATE" | "UPDATE" };
 
@@ -27,191 +28,10 @@ type ExpenseFormProps = {
   mutationFn: (
     payload:
       | { expense: ExpenseData }
-      | { expense: ExpenseData; expenseId: string }
+      | { expense: ExpenseData; expenseId: string },
   ) => Promise<IExpense>;
-  onFormConfirm: (
-    formState: IFormContext<ExpenseData>["formState"],
-    validation: IFormContext<ExpenseData>["validation"],
-    mutation: UseMutationResult<
-      IExpense,
-      Error,
-      | {
-          expense: ExpenseData;
-        }
-      | {
-          expense: ExpenseData;
-          expenseId: string;
-        },
-      unknown
-    >
-  ) => void;
+  expenseId?: string;
 };
-
-const formData = (
-  paymentMethods: IPaymentMethods[]
-): FormData<ExpenseData> => ({
-  moneyPaidTo: {
-    name: "moneyPaidTo",
-    validation: [
-      (state) =>
-        state?.data?.moneyPaidTo === "" ? "Recipient name is mandatory" : "",
-    ],
-    render: (state, onChange) => (
-      <Input
-        value={state.data?.moneyPaidTo}
-        name="moneyPaidTo"
-        label="Recipient Name"
-        subLabelText="Please enter the Recipient's name"
-        onChange={onChange}
-        required
-        error={state?.errors?.moneyPaidTo?.isError}
-        errorText={state?.errors?.moneyPaidTo?.errorMessage}
-      />
-    ),
-  },
-
-  amount: {
-    name: "amount",
-    validation: [
-      (state) => (state?.data?.amount === "" ? "Amount is mandatory" : ""),
-      (state) =>
-        Number(state?.data?.amount) < 0 ? "Amount should be positive" : "",
-    ],
-    render: (state, onChange) => (
-      <Input
-        value={state.data?.amount}
-        name="amount"
-        label="Amount"
-        subLabelText="Please enter the amout sent"
-        type="number"
-        onChange={onChange}
-        required
-        error={state?.errors?.amount?.isError}
-        errorText={state?.errors?.amount?.errorMessage}
-      />
-    ),
-  },
-  paymentMethod: {
-    name: "paymentMethod",
-    validation: [
-      (state) =>
-        state?.data?.paymentMethod === ""
-          ? "Payment method type is mandatory"
-          : "",
-    ],
-    render: (state, onChange) => (
-      <CustomSelect
-        name="paymentMethod"
-        value={state.data?.paymentMethod}
-        label="Payment Method"
-        options={[
-          { label: "Cash", value: "cash" },
-          { label: "Bank account", value: "bank" },
-          { label: "Card", value: "card" },
-        ]}
-        required
-        error={state?.errors?.paymentMethod?.isError}
-        errorText={state?.errors?.paymentMethod?.errorMessage}
-        onChange={onChange}
-      />
-    ),
-  },
-  paymentMethodId: {
-    name: "paymentMethodId",
-    validation: [
-      (state) =>
-        state?.data?.paymentMethod &&
-        ["bank", "card"].includes(state.data?.paymentMethod) &&
-        state?.data?.paymentMethodId === ""
-          ? "Payment method is required"
-          : "",
-    ],
-    render: (state, onChange) => {
-      const methods = paymentMethods.filter(
-        (method) => method.methodType === state.data?.paymentMethod
-      );
-      const options = methods.map((method) => {
-        if (method.methodType === "bank") {
-          return {
-            label: method.bankName,
-            value: method._id,
-          };
-        }
-        return {
-          label: method.cardNumber,
-          value: method._id,
-        };
-      });
-      return state?.data?.paymentMethod &&
-        ["bank", "card"].includes(state.data?.paymentMethod) ? (
-        <CustomSelect
-          name="paymentMethodId"
-          value={state.data?.paymentMethodId}
-          label={
-            state.data?.paymentMethod === "card" ? "Select Card" : "Select Bank"
-          }
-          options={options}
-          required
-          error={state?.errors?.paymentMethodId?.isError}
-          errorText={state?.errors?.paymentMethodId?.errorMessage}
-          onChange={onChange}
-        />
-      ) : null;
-    },
-  },
-  category: {
-    name: "category",
-    validation: [
-      (state) => (state?.data?.category === "" ? "Category is mandatory" : ""),
-    ],
-    render: (state, onChange) => (
-      <CustomSelect
-        name="category"
-        value={state.data?.category}
-        label="Category"
-        options={categories}
-        onChange={onChange}
-        required
-        error={state?.errors?.category?.isError}
-        errorText={state?.errors?.category?.errorMessage}
-      />
-    ),
-  },
-  description: {
-    name: "description",
-    render: (state, onChange) => (
-      <Input
-        name="description"
-        value={state.data?.description}
-        label="Notes"
-        subLabelText="Please enter the short description about the income"
-        multiline
-        rows={4}
-        maxRows={4}
-        onChange={onChange}
-      />
-    ),
-  },
-  date: {
-    name: "date",
-    validation: [
-      (state) => (state?.data?.date === "" ? "Expense date is mandatory" : ""),
-    ],
-    render: (state, onChange) => (
-      <Input
-        name="date"
-        value={state.data?.date}
-        label="Income Date"
-        subLabelText="Please select the date when the expense is made"
-        type="date"
-        required
-        error={state?.errors?.date?.isError}
-        errorText={state?.errors?.date?.errorMessage}
-        onChange={onChange}
-      />
-    ),
-  },
-});
 
 export const CreateOrUpdateExpense = ({ action }: CreateExpenseProps) => {
   return action === "CREATE" ? <CreateExpense /> : <UpdateExpense />;
@@ -231,37 +51,11 @@ const CreateExpense = () => {
     errors: {},
   };
 
-  const createExpenseHandler = (
-    formState: IFormContext<ExpenseData>["formState"],
-    validation: IFormContext<ExpenseData>["validation"],
-    mutation: UseMutationResult<
-      IExpense,
-      Error,
-      | {
-          expense: ExpenseData;
-        }
-      | {
-          expense: ExpenseData;
-          expenseId: string;
-        },
-      unknown
-    >
-  ) => {
-    validation(
-      () => {
-        if (formState.data) mutation.mutate({ expense: formState.data });
-      },
-      (errors) => {
-        console.log("errors", errors);
-      }
-    );
-  };
   return (
     <ExpenseForm
       initialState={initialState}
       action="CREATE"
       mutationFn={createExpenses}
-      onFormConfirm={createExpenseHandler}
     />
   );
 };
@@ -269,7 +63,7 @@ const CreateExpense = () => {
 const UpdateExpense = () => {
   const { expenseId } = useParams();
   const { data, isLoading } = useGetExpenseById(expenseId ? expenseId : "");
-  console.log(data);
+
   const initialState = {
     data: {
       moneyPaidTo: data?.moneyPaidTo || "",
@@ -283,38 +77,11 @@ const UpdateExpense = () => {
     errors: {},
   };
 
-  const updateIncomeHandler = (
-    formState: IFormContext<ExpenseData>["formState"],
-    validation: IFormContext<ExpenseData>["validation"],
-    mutation: UseMutationResult<
-      IExpense,
-      Error,
-      | {
-          expense: ExpenseData;
-        }
-      | {
-          expense: ExpenseData;
-          expenseId: string;
-        },
-      unknown
-    >
-  ) => {
-    validation(
-      () => {
-        if (formState.data)
-          mutation.mutate({ expense: formState.data, expenseId });
-      },
-      (errors) => {
-        console.log("errors", errors);
-      }
-    );
-  };
-
   if (isLoading) {
     return <p>Loading.....</p>;
   }
   if (!data) {
-    return <p>{`No income with id ${expenseId} available`}</p>;
+    return <p>{`No expense with id ${expenseId} available`}</p>;
   }
 
   return (
@@ -322,7 +89,7 @@ const UpdateExpense = () => {
       initialState={initialState}
       action="UPDATE"
       mutationFn={updateExpenses}
-      onFormConfirm={updateIncomeHandler}
+      expenseId={expenseId}
     />
   );
 };
@@ -331,11 +98,8 @@ const ExpenseForm = ({
   initialState,
   action,
   mutationFn,
-  onFormConfirm,
+  expenseId,
 }: ExpenseFormProps) => {
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const { data } = useGetPaymentMethods();
   const mutation = useMutation({
     mutationFn: mutationFn,
     onSuccess: () => {
@@ -344,6 +108,22 @@ const ExpenseForm = ({
       navigate("/expenses");
     },
   });
+  const form = useForm({
+    defaultValues: initialState.data,
+    onSubmit: async (formData) => {
+      const expense = formData.value;
+      if (expense) {
+        const payload = {
+          expense,
+          ...(action === "UPDATE" && { expenseId }),
+        };
+        mutation.mutate(payload);
+      }
+    },
+  });
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { data: paymentMethods } = useGetPaymentMethods();
 
   const cancelHandler = () => navigate("/expenses");
 
@@ -356,19 +136,187 @@ const ExpenseForm = ({
         Please provide the details about the expense
       </Typography>
       <Box>
-        <Form
-          formInputs={formData(data || [])}
-          state={initialState}
-          formActions={
-            <FormActions<ExpenseData>
-              submitBtnLabel="Create Expense"
-              submitBtnClick={(formState, validation) =>
-                onFormConfirm(formState, validation, mutation)
-              }
-              cancelBtnClick={cancelHandler}
-            />
-          }
-        />
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            form.handleSubmit();
+          }}
+        >
+          <form.Field
+            name="moneyPaidTo"
+            children={({ state, handleChange }) => (
+              <Input
+                value={state.value}
+                required
+                label="Recipient Name"
+                subLabelText="Please enter the Recipient's name"
+                onChange={(e) => handleChange(e.target.value)}
+                error={!state?.meta?.isValid}
+                errorText={state?.meta?.errors.join(", ")}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) =>
+                value === "" ? "Recipient name is mandatory" : undefined,
+            }}
+          />
+          <form.Field
+            name="amount"
+            children={({ state, handleChange }) => (
+              <Input
+                value={state.value}
+                required
+                label="Amount"
+                subLabelText="Please enter the amout sent"
+                onChange={(e) => handleChange(e.target.value)}
+                error={!state?.meta?.isValid}
+                errorText={state?.meta?.errors.join(", ")}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) => {
+                if (value === "") {
+                  return "Amount is mandatory";
+                }
+                if (Number(value) < 0) {
+                  return "Amount must be greater than 0";
+                }
+                return undefined;
+              },
+            }}
+          />
+          <form.Field
+            name="paymentMethod"
+            children={({ state, handleChange }) => (
+              <CustomSelect
+                value={state.value}
+                label="Payment Method"
+                options={[
+                  { label: "Cash", value: "cash" },
+                  { label: "Bank account", value: "bank" },
+                  { label: "Card", value: "card" },
+                ]}
+                required
+                error={!state?.meta.isValid}
+                errorText={state?.meta.errors.join("")}
+                onChange={(e) => handleChange(e.target.value)}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) =>
+                value === "" ? "Payment method type is mandatory" : undefined,
+            }}
+          />
+          <form.Field
+            name="paymentMethodId"
+            children={({ state, handleChange }) => {
+              const methods = paymentMethods?.filter(
+                (method) => method.methodType === state.value,
+              );
+              const options = methods?.map((method) => {
+                if (method.methodType === "bank") {
+                  return {
+                    label: method.bankName,
+                    value: method._id,
+                  };
+                }
+                return {
+                  label: method.cardNumber,
+                  value: method._id,
+                };
+              });
+              return state?.value && ["bank", "card"].includes(state.value) ? (
+                <CustomSelect
+                  value={state.value}
+                  label={state.value === "card" ? "Select Card" : "Select Bank"}
+                  options={options || []}
+                  required
+                  error={!state?.meta.isValid}
+                  errorText={state?.meta.errors.join("")}
+                  onChange={(e) => handleChange(e.target.value)}
+                />
+              ) : null;
+            }}
+            validators={{
+              onSubmit: ({ value }) =>
+                value && ["bank", "card"].includes(value) && value === ""
+                  ? "Payment method is required"
+                  : "",
+            }}
+          />
+          <form.Field
+            name="category"
+            children={({ state, handleChange }) => (
+              <CustomSelect
+                value={state.value}
+                label="Category"
+                options={categories}
+                required
+                error={!state?.meta.isValid}
+                errorText={state?.meta.errors.join("")}
+                onChange={(e) => handleChange(e.target.value)}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) =>
+                value === "" ? "Category is mandatory" : undefined,
+            }}
+          />
+          <form.Field
+            name="description"
+            children={({ state, handleChange }) => (
+              <Input
+                value={state.value}
+                required
+                label="Description"
+                subLabelText="Please enter the short description about the expense"
+                multiline
+                rows={4}
+                maxRows={4}
+                onChange={(e) => handleChange(e.target.value)}
+                error={!state?.meta?.isValid}
+                errorText={state?.meta?.errors.join(", ")}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) =>
+                value === "" ? "Recipient name is mandatory" : undefined,
+            }}
+          />
+          <form.Field
+            name="date"
+            children={({ state, handleChange }) => (
+              <Input
+                value={state.value}
+                required
+                label="Expense Date"
+                subLabelText="Please select the date when the expense is made"
+                type="date"
+                onChange={(e) => handleChange(e.target.value)}
+                error={!state?.meta?.isValid}
+                errorText={state?.meta?.errors.join(", ")}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) =>
+                value === "" ? "Expense date is mandatory" : undefined,
+            }}
+          />
+          <form.Subscribe
+            selector={(state) => [state.canSubmit, state.isSubmitting]}
+            children={([canSubmit, isSubmitting]) => (
+              <>
+                <FormActions<ExpenseData>
+                  submitBtnLabel="Create Expense"
+                  cancelBtnClick={cancelHandler}
+                  disabled={!canSubmit}
+                  loading={isSubmitting}
+                />
+              </>
+            )}
+          />
+        </form>
       </Box>
     </Paper>
   );

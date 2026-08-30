@@ -6,6 +6,8 @@ import { router } from "./router";
 import { makeServer } from "./mocks/server.ts";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { formDevtoolsPlugin } from "@tanstack/react-form-devtools";
 import { GlobalClientStateProvider } from "./context/GlobalClientStateProvider";
 if (import.meta.env.DEV) {
   makeServer();
@@ -28,6 +30,10 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         </App>
       </GlobalClientStateProvider>
       <ReactQueryDevtools initialIsOpen={false} />
+      <TanStackDevtools
+        config={{ hideUntilHover: true }}
+        plugins={[formDevtoolsPlugin()]}
+      />
     </QueryClientProvider>
-  </React.StrictMode>
+  </React.StrictMode>,
 );
