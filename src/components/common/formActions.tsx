@@ -7,11 +7,13 @@ type ButtonProp = {
 };
 
 type FormActionButtonProps<T> = {
+  showCancel?: boolean;
   submitBtnLabel?: string;
   cancelBtnLabel?: string;
   cancelBtnClick?: () => void;
   disabled?: boolean;
   loading?: boolean;
+  formId?: string;
 };
 
 const CustomButton = styled(Button)<ButtonProp & ButtonProps>(
@@ -32,7 +34,12 @@ const CustomButton = styled(Button)<ButtonProp & ButtonProps>(
 );
 
 export const FormActions = <T,>(props: FormActionButtonProps<T>) => {
-  const { submitBtnLabel, cancelBtnClick, cancelBtnLabel = "Cancel" } = props;
+  const {
+    submitBtnLabel,
+    cancelBtnClick,
+    cancelBtnLabel = "Cancel",
+    showCancel = true,
+  } = props;
 
   return (
     <Box
@@ -47,12 +54,15 @@ export const FormActions = <T,>(props: FormActionButtonProps<T>) => {
         },
       })}
     >
-      <CustomButton onClick={cancelBtnClick}>{cancelBtnLabel}</CustomButton>
+      {showCancel && (
+        <CustomButton onClick={cancelBtnClick}>{cancelBtnLabel}</CustomButton>
+      )}
       <CustomButton
         isPrimary
         type="submit"
         disabled={props.disabled}
         loading={props.loading}
+        form={props.formId}
       >
         {submitBtnLabel}
       </CustomButton>

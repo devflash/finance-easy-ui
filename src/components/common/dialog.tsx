@@ -9,7 +9,7 @@ import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { useGlobalState } from "../../hooks/useGlobalState";
 
-type IDialogProps = {
+export type IDialogProps = {
   dialogKey: string;
   dialogTitle: string;
   children: JSX.Element;

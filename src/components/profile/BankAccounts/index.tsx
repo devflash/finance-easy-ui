@@ -29,7 +29,7 @@ const columns: Column<IBankAccounts>[] = [
 ];
 
 export const BankAccounts = () => {
-  const { setOpenDialogKey } = useGlobalState();
+  const { setOpenDialogKey, openDialogKey } = useGlobalState();
   const { data } = useGetBanks();
 
   const handleAddBank = () => {
@@ -40,7 +40,7 @@ export const BankAccounts = () => {
     return <p>No Banks</p>;
   }
   return (
-    <Box bgcolor="#fff" padding="1rem" borderRadius="10px" marginBottom="1rem">
+    <Box>
       <Typography component="h5" variant="h5">
         Bank Accounts
       </Typography>
@@ -49,7 +49,7 @@ export const BankAccounts = () => {
         Add
       </Button>
       <Table columns={columns} data={data} />
-      <BankForm />
+      {openDialogKey === "BANK_ACCOUNT_DIALOG" && <BankForm />}{" "}
     </Box>
   );
 };

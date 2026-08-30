@@ -8,7 +8,6 @@ import { FormActions } from "./common/formActions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createIncomes, updateIncomes } from "../services/incomeService";
 import { useNavigate } from "react-router-dom";
-import { FormState } from "../hooks/useForm";
 import { IIncome, IncomeData } from "../utils/types";
 import { useGetIncomeById } from "../hooks/income/useGetIncomeById";
 import { useParams } from "react-router-dom";
@@ -17,7 +16,7 @@ import { useForm } from "@tanstack/react-form";
 type CreateIncomeProps = { action: "CREATE" | "UPDATE" };
 
 type IncomeFormProps = {
-  initialState: FormState<IncomeData>;
+  initialState: IncomeData;
   action: CreateIncomeProps["action"];
   mutationFn: (
     payload: { income: IncomeData } | { income: IncomeData; incomeId: string },
@@ -31,15 +30,12 @@ export const CreateOrUpdateIncome = ({ action }: CreateIncomeProps) => {
 
 const CreateIncome = () => {
   const initialState = {
-    data: {
-      amount: "",
-      category: "",
-      depositType: "",
-      description: "",
-      date: "",
-      source: "",
-    },
-    errors: {},
+    amount: "",
+    category: "",
+    depositType: "",
+    description: "",
+    date: "",
+    source: "",
   };
 
   return (
@@ -56,15 +52,12 @@ const UpdateIncome = () => {
   const { data, isLoading } = useGetIncomeById(incomeId ? incomeId : "");
   console.log(data);
   const initialState = {
-    data: {
-      source: data?.source || "",
-      amount: String(data?.amount) || "",
-      category: data?.category || "",
-      depositType: data?.depositType || "",
-      description: data?.description || "",
-      date: data?.date ? new Date(data.date).toISOString().split("T")[0] : "",
-    },
-    errors: {},
+    source: data?.source || "",
+    amount: String(data?.amount) || "",
+    category: data?.category || "",
+    depositType: data?.depositType || "",
+    description: data?.description || "",
+    date: data?.date ? new Date(data.date).toISOString().split("T")[0] : "",
   };
 
   if (isLoading) {
@@ -99,7 +92,7 @@ const IncomeForm = ({
   });
 
   const form = useForm({
-    defaultValues: initialState.data,
+    defaultValues: initialState,
     onSubmit: async (formData) => {
       const income = formData.value;
       if (income) {

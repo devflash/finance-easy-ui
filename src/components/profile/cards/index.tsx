@@ -31,7 +31,7 @@ const columns: Column<ICard>[] = [
 
 export const CreditCards = () => {
   const { data } = useGetcards();
-  const { setOpenDialogKey } = useGlobalState();
+  const { setOpenDialogKey, openDialogKey } = useGlobalState();
   const handleAddCard = () => {
     setOpenDialogKey("CREDIT_CARD_DIALOG");
   };
@@ -41,7 +41,7 @@ export const CreditCards = () => {
   }
 
   return (
-    <Box bgcolor="#fff" padding="1rem" borderRadius="10px" marginBottom="1rem">
+    <Box>
       <Typography component="h5" variant="h5">
         Credit Cards
       </Typography>
@@ -50,7 +50,7 @@ export const CreditCards = () => {
         Add
       </Button>
       <Table columns={columns} data={data} />
-      <CardForm />
+      {openDialogKey === "CREDIT_CARD_DIALOG" && <CardForm />}
     </Box>
   );
 };

@@ -4,16 +4,10 @@ import Box from "@mui/material/Box";
 import { Input } from "../common/input";
 import { CustomSelect } from "../common/select";
 import { FormActions } from "../common/formActions";
-import {
-  useMutation,
-  UseMutationResult,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createExpenses, updateExpenses } from "../../services/expenseService";
 import { useNavigate } from "react-router-dom";
-import { FormData, FormState } from "../../hooks/useForm";
-import { IExpense, ExpenseData, IPaymentMethods } from "../../utils/types";
-import { Form, IFormContext } from "../common/form";
+import { IExpense, ExpenseData } from "../../utils/types";
 import { useGetExpenseById } from "../../hooks/expense/useGetExpenseById";
 import { useParams } from "react-router-dom";
 import { useGetPaymentMethods } from "../../hooks/profile/useGetPaymentMethods";
@@ -23,7 +17,7 @@ import { useForm } from "@tanstack/react-form";
 type CreateExpenseProps = { action: "CREATE" | "UPDATE" };
 
 type ExpenseFormProps = {
-  initialState: FormState<ExpenseData>;
+  initialState: ExpenseData;
   action: CreateExpenseProps["action"];
   mutationFn: (
     payload:
@@ -39,16 +33,13 @@ export const CreateOrUpdateExpense = ({ action }: CreateExpenseProps) => {
 
 const CreateExpense = () => {
   const initialState = {
-    data: {
-      category: "",
-      moneyPaidTo: "",
-      paymentMethod: "",
-      amount: "",
-      date: "",
-      description: "",
-      paymentMethodId: "",
-    },
-    errors: {},
+    category: "",
+    moneyPaidTo: "",
+    paymentMethod: "",
+    amount: "",
+    date: "",
+    description: "",
+    paymentMethodId: "",
   };
 
   return (
@@ -65,16 +56,13 @@ const UpdateExpense = () => {
   const { data, isLoading } = useGetExpenseById(expenseId ? expenseId : "");
 
   const initialState = {
-    data: {
-      moneyPaidTo: data?.moneyPaidTo || "",
-      amount: String(data?.amount) || "",
-      category: data?.category || "",
-      paymentMethod: data?.paymentMethod || "",
-      paymentMethodId: data?.paymentMethodId || "",
-      description: data?.description || "",
-      date: data?.date ? new Date(data.date).toISOString().split("T")[0] : "",
-    },
-    errors: {},
+    moneyPaidTo: data?.moneyPaidTo || "",
+    amount: String(data?.amount) || "",
+    category: data?.category || "",
+    paymentMethod: data?.paymentMethod || "",
+    paymentMethodId: data?.paymentMethodId || "",
+    description: data?.description || "",
+    date: data?.date ? new Date(data.date).toISOString().split("T")[0] : "",
   };
 
   if (isLoading) {
@@ -109,7 +97,7 @@ const ExpenseForm = ({
     },
   });
   const form = useForm({
-    defaultValues: initialState.data,
+    defaultValues: initialState,
     onSubmit: async (formData) => {
       const expense = formData.value;
       if (expense) {
