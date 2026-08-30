@@ -154,7 +154,9 @@ export function makeServer(config: IConfig = {}) {
 
       this.post("saving/create", (schema, request) => {
         const body = JSON.parse(request.requestBody);
-        return schema.create("saving", body);
+        const _id = Date.now();
+
+        return schema.create("saving", { ...body, _id });
       });
 
       this.put("saving/:savingId", (schema, request) => {

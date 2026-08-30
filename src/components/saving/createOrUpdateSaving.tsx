@@ -1,6 +1,7 @@
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
+import { useForm } from "@tanstack/react-form";
 import { Input } from "../common/input";
 import { CustomSelect } from "../common/select";
 import { FormActions } from "../common/formActions";
@@ -13,112 +14,20 @@ import { createSavings, updateSaving } from "../../services/savingService";
 import { useNavigate } from "react-router-dom";
 import { FormData, FormState } from "../../hooks/useForm";
 import { ISaving, SavingData } from "../../utils/types";
-import { Form, IFormContext } from "../common/form";
 import { useGetSavingById } from "../../hooks/saving/useGetSavingById";
 import { useParams } from "react-router-dom";
 import { savingsOptions } from "../../utils/util";
+import { CustomInput } from "../common/inputNew";
 
 type CreateSavingProps = { action: "CREATE" | "UPDATE" };
 
 type SavingsFormProps = {
-  initialState: FormState<SavingData>;
+  initialState: SavingData;
   action: CreateSavingProps["action"];
+  savingId?: string;
   mutationFn: (
-    payload: { saving: SavingData } | { saving: SavingData; savingId: string }
+    payload: { saving: SavingData } | { saving: SavingData; savingId: string },
   ) => Promise<ISaving>;
-  onFormConfirm: (
-    formState: IFormContext<SavingData>["formState"],
-    validation: IFormContext<SavingData>["validation"],
-    mutation: UseMutationResult<
-      ISaving,
-      Error,
-      | {
-          saving: SavingData;
-        }
-      | {
-          saving: SavingData;
-          savingId: string;
-        },
-      unknown
-    >
-  ) => void;
-};
-
-const formData: FormData<SavingData> = {
-  amount: {
-    name: "amount",
-    validation: [
-      (state) => (state?.data?.amount === "" ? "Amount is mandatory" : ""),
-      (state) =>
-        Number(state?.data?.amount) < 0 ? "Amount should be positive" : "",
-    ],
-    render: (state, onChange) => (
-      <Input
-        value={state.data?.amount}
-        name="amount"
-        label="Amount"
-        subLabelText="Please enter the amout sent"
-        type="number"
-        onChange={onChange}
-        required
-        error={state?.errors?.amount?.isError}
-        errorText={state?.errors?.amount?.errorMessage}
-      />
-    ),
-  },
-  category: {
-    name: "type",
-    validation: [
-      (state) =>
-        state?.data?.category === "" ? "Saving type is mandatory" : "",
-    ],
-    render: (state, onChange) => (
-      <CustomSelect
-        name="type"
-        value={state.data?.category}
-        label="Investment type"
-        options={savingsOptions}
-        required
-        error={state?.errors?.category?.isError}
-        errorText={state?.errors?.category?.errorMessage}
-        onChange={onChange}
-      />
-    ),
-  },
-  description: {
-    name: "description",
-    render: (state, onChange) => (
-      <Input
-        name="description"
-        value={state.data?.description}
-        label="Description"
-        subLabelText="Please enter the short description about the income"
-        multiline
-        rows={4}
-        maxRows={4}
-        onChange={onChange}
-      />
-    ),
-  },
-  date: {
-    name: "date",
-    validation: [
-      (state) => (state?.data?.date === "" ? "Saving date is mandatory" : ""),
-    ],
-    render: (state, onChange) => (
-      <Input
-        name="date"
-        value={state.data?.date}
-        label="Saving Date"
-        subLabelText="Please select the date when the saving is made"
-        type="date"
-        required
-        error={state?.errors?.date?.isError}
-        errorText={state?.errors?.date?.errorMessage}
-        onChange={onChange}
-      />
-    ),
-  },
 };
 
 export const CreateOrUpdateSaving = ({ action }: CreateSavingProps) => {
@@ -127,46 +36,18 @@ export const CreateOrUpdateSaving = ({ action }: CreateSavingProps) => {
 
 const CreateSaving = () => {
   const initialState = {
-    data: {
-      category: "",
-      amount: "",
-      date: "",
-      description: "",
-    },
-    errors: {},
+    category: "",
+    amount: "",
+    date: "",
+    description: "",
   };
 
-  const createSavingHandler = (
-    formState: IFormContext<SavingData>["formState"],
-    validation: IFormContext<SavingData>["validation"],
-    mutation: UseMutationResult<
-      ISaving,
-      Error,
-      | {
-          saving: SavingData;
-        }
-      | {
-          saving: SavingData;
-          savingId: string;
-        },
-      unknown
-    >
-  ) => {
-    validation(
-      () => {
-        if (formState.data) mutation.mutate({ saving: formState.data });
-      },
-      (errors) => {
-        console.log("errors", errors);
-      }
-    );
-  };
   return (
     <SavingForm
       initialState={initialState}
       action="CREATE"
       mutationFn={createSavings}
-      onFormConfirm={createSavingHandler}
+      // onFormConfirm={createSavingHandler}
     />
   );
 };
@@ -176,40 +57,10 @@ const UpdateSaving = () => {
   const { data, isLoading } = useGetSavingById(savingId ? savingId : "");
   console.log(data);
   const initialState = {
-    data: {
-      category: data?.category || "",
-      amount: String(data?.amount) || "",
-      description: data?.description || "",
-      date: data?.date ? new Date(data.date).toISOString().split("T")[0] : "",
-    },
-    errors: {},
-  };
-
-  const updateSavingHandler = (
-    formState: IFormContext<SavingData>["formState"],
-    validation: IFormContext<SavingData>["validation"],
-    mutation: UseMutationResult<
-      ISaving,
-      Error,
-      | {
-          saving: SavingData;
-        }
-      | {
-          saving: SavingData;
-          savingId: string;
-        },
-      unknown
-    >
-  ) => {
-    validation(
-      () => {
-        if (formState.data)
-          mutation.mutate({ saving: formState.data, savingId });
-      },
-      (errors) => {
-        console.log("errors", errors);
-      }
-    );
+    category: data?.category || "",
+    amount: String(data?.amount) || "",
+    description: data?.description || "",
+    date: data?.date ? new Date(data.date).toISOString().split("T")[0] : "",
   };
 
   if (isLoading) {
@@ -224,7 +75,7 @@ const UpdateSaving = () => {
       initialState={initialState}
       action="UPDATE"
       mutationFn={updateSaving}
-      onFormConfirm={updateSavingHandler}
+      savingId={savingId}
     />
   );
 };
@@ -233,9 +84,8 @@ const SavingForm = ({
   initialState,
   action,
   mutationFn,
-  onFormConfirm,
+  savingId,
 }: SavingsFormProps) => {
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
@@ -246,6 +96,21 @@ const SavingForm = ({
       navigate("/savings");
     },
   });
+
+  const form = useForm({
+    defaultValues: initialState,
+    onSubmit: (formData) => {
+      const saving = formData.value;
+      if (saving) {
+        const payload = {
+          saving,
+          ...(action === "UPDATE" && { savingId }),
+        };
+        mutation.mutate(payload);
+      }
+    },
+  });
+  const navigate = useNavigate();
 
   const cancelHandler = () => navigate("/savings");
 
@@ -258,19 +123,104 @@ const SavingForm = ({
         Please provide the details about the saving
       </Typography>
       <Box>
-        <Form
-          formInputs={formData}
-          state={initialState}
-          formActions={
-            <FormActions<SavingData>
-              submitBtnLabel="Create Saving"
-              submitBtnClick={(formState, validation) =>
-                onFormConfirm(formState, validation, mutation)
-              }
-              cancelBtnClick={cancelHandler}
-            />
-          }
-        />
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            form.handleSubmit();
+          }}
+        >
+          <form.Field
+            name="amount"
+            children={({ state, handleChange }) => (
+              <CustomInput
+                value={state.value}
+                label="Amount"
+                type="number"
+                required
+                onChange={(e) => handleChange(e.target.value)}
+                error={!state?.meta?.isValid}
+                errorText={state?.meta.errors.join(", ")}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) => {
+                if (value === "") {
+                  return "Amount is mandatory";
+                }
+                if (Number(value) < 0) {
+                  return "Amount must be greater than 0";
+                }
+                return undefined;
+              },
+            }}
+          />
+          <form.Field
+            name="category"
+            children={({ state, handleChange }) => (
+              <CustomSelect
+                value={state.value}
+                label="Investment type"
+                options={savingsOptions}
+                error={!state?.meta.isValid}
+                required
+                errorText={state?.meta.errors.join("")}
+                onChange={(e) => handleChange(e.target.value)}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) =>
+                value === "" ? "Investment type is mandatory" : undefined,
+            }}
+          />
+          <form.Field
+            name="description"
+            children={({ state, handleChange }) => (
+              <CustomInput
+                value={state.value}
+                required
+                label="Description"
+                onChange={(e) => handleChange(e.target.value)}
+                error={!state?.meta?.isValid}
+                errorText={state?.meta?.errors.join(", ")}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) =>
+                value === "" ? "Description is mandatory" : undefined,
+            }}
+          />
+          <form.Field
+            name="date"
+            children={({ state, handleChange }) => (
+              <CustomInput
+                value={state.value}
+                required
+                type="date"
+                label="Saving Date"
+                onChange={(e) => handleChange(e.target.value)}
+                error={!state?.meta?.isValid}
+                errorText={state?.meta?.errors.join(", ")}
+              />
+            )}
+            validators={{
+              onSubmit: ({ value }) =>
+                value === "" ? "Saving Date is mandatory" : undefined,
+            }}
+          />
+          <form.Subscribe
+            selector={(state) => [state.canSubmit, state.isSubmitting]}
+            children={([canSubmit, isSubmitting]) => (
+              <>
+                <FormActions<SavingData>
+                  submitBtnLabel="Create Saving"
+                  cancelBtnClick={cancelHandler}
+                  disabled={!canSubmit}
+                  loading={isSubmitting}
+                />
+              </>
+            )}
+          />
+        </form>
       </Box>
     </Paper>
   );

@@ -66,6 +66,10 @@ export const router = createBrowserRouter([
         element: <CreatePage type="saving" action="CREATE" />,
       },
       {
+        path: "/saving/update/:savingId",
+        element: <CreatePage type="saving" action="UPDATE" />,
+      },
+      {
         path: "/dashboard",
         element: <DashboardPage />,
       },
