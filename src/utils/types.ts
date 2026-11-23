@@ -27,15 +27,25 @@ export type IExpense = {
   type: 'Expense'
 }
 
-export type IncomeData = Record<
-  keyof Omit<IIncome, "_id" | "userId" | "createdAt" | "updateAt" | "type">,
-  string
+export type IncomeData = Omit<
+  IIncome,
+  "_id" | "userId" | "createdAt" | "updateAt" | "type"
 >;
 
-export type ExpenseData = Record<
-  keyof Omit<IExpense, "_id" | "userId" | "createdAt" | "updateAt" | "type">,
-  string
+export type IncomeFormState = Omit<IncomeData, "amount" | "date"> & {
+  amount: string;
+  date: string;
+};
+
+export type ExpenseData = Omit<
+  IExpense,
+  "_id" | "userId" | "createdAt" | "updateAt" | "type"
 >;
+
+export type ExpenseFormState = Omit<ExpenseData, "amount" | "date"> & {
+  amount: string;
+  date: string;
+};
 
 export type IBudget = {
   _id: string
@@ -49,18 +59,30 @@ export type IBudget = {
     updateAt: Date
 }
 
-type BudgetItem = {
+export type BudgetItem = {
     category: string,
     actualAmount: number,
     budgetAmount: number,
     type: 'NEED' | 'WANT' | 'SAVING'
 }
 
-type ConvertToString<T> = {
-  [K in keyof T]: T[K] extends Date ? string : T[K] extends object ? ConvertToString<T[K]> : T[K]
-}
+export type BudgetData = Omit<
+  IBudget,
+  "_id" | "userId" | "createdAt" | "updateAt" | "totalBudget" | "totalActual" | "budget"
+> & {
+  budget: BudgetAllocation[];
+};
 
-export type BudgetData = ConvertToString<Omit<IBudget, '_id' | 'createdAt' | 'updateAt' | 'status'>> 
+export type BudgetAllocation = {
+  category: string;
+  budget: number;
+  type: "NEED" | "WANT" | "SAVING";
+};
+
+export type BudgetFormState = Omit<BudgetData, "startDate" | "endDate"> & {
+  startDate: string;
+  endDate: string;
+};
 
 export type UserSignup = {
   firstName: string,

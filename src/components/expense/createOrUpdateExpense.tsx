@@ -7,7 +7,7 @@ import { FormActions } from "../common/formActions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createExpenses, updateExpenses } from "../../services/expenseService";
 import { useNavigate } from "react-router-dom";
-import { IExpense, ExpenseData } from "../../utils/types";
+import { IExpense, ExpenseData, ExpenseFormState } from "../../utils/types";
 import { useGetExpenseById } from "../../hooks/expense/useGetExpenseById";
 import { useParams } from "react-router-dom";
 import { useGetPaymentMethods } from "../../hooks/profile/useGetPaymentMethods";
@@ -17,7 +17,7 @@ import { useForm } from "@tanstack/react-form";
 type CreateExpenseProps = { action: "CREATE" | "UPDATE" };
 
 type ExpenseFormProps = {
-  initialState: ExpenseData;
+  initialState: ExpenseFormState;
   action: CreateExpenseProps["action"];
   mutationFn: (
     payload:
@@ -99,8 +99,13 @@ const ExpenseForm = ({
   const form = useForm({
     defaultValues: initialState,
     onSubmit: async (formData) => {
-      const expense = formData.value;
-      if (expense) {
+      const values = formData.value;
+      if (values) {
+        const expense: ExpenseData = {
+          ...values,
+          amount: Number(values.amount),
+          date: new Date(values.date),
+        };
         const payload = {
           expense,
           ...(action === "UPDATE" && { expenseId }),
@@ -295,7 +300,7 @@ const ExpenseForm = ({
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (
               <>
-                <FormActions<ExpenseData>
+                <FormActions<ExpenseFormState>
                   submitBtnLabel="Create Expense"
                   cancelBtnClick={cancelHandler}
                   disabled={!canSubmit}

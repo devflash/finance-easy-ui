@@ -8,7 +8,7 @@ import { FormActions } from "./common/formActions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createIncomes, updateIncomes } from "../services/incomeService";
 import { useNavigate } from "react-router-dom";
-import { IIncome, IncomeData } from "../utils/types";
+import { IIncome, IncomeData, IncomeFormState } from "../utils/types";
 import { useGetIncomeById } from "../hooks/income/useGetIncomeById";
 import { useParams } from "react-router-dom";
 import { useForm } from "@tanstack/react-form";
@@ -16,7 +16,7 @@ import { useForm } from "@tanstack/react-form";
 type CreateIncomeProps = { action: "CREATE" | "UPDATE" };
 
 type IncomeFormProps = {
-  initialState: IncomeData;
+  initialState: IncomeFormState;
   action: CreateIncomeProps["action"];
   mutationFn: (
     payload: { income: IncomeData } | { income: IncomeData; incomeId: string },
@@ -94,8 +94,13 @@ const IncomeForm = ({
   const form = useForm({
     defaultValues: initialState,
     onSubmit: async (formData) => {
-      const income = formData.value;
-      if (income) {
+      const values = formData.value;
+      if (values) {
+        const income: IncomeData = {
+          ...values,
+          amount: Number(values.amount),
+          date: new Date(values.date),
+        };
         const payload = {
           income,
           ...(action === "UPDATE" && { incomeId }),
@@ -245,7 +250,7 @@ const IncomeForm = ({
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (
               <>
-                <FormActions<IncomeData>
+                <FormActions<IncomeFormState>
                   submitBtnLabel="Create Income"
                   cancelBtnClick={cancelHandler}
                   disabled={!canSubmit}

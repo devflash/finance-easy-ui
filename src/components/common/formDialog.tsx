@@ -42,8 +42,12 @@ export const FormDialog = <T,>(props: FormDialogProps<T>) => {
   });
 
   useEffect(() => {
+    form.reset(initialValues ?? undefined);
+  }, [form, initialValues]);
+
+  useEffect(() => {
     return () => form.reset();
-  }, []);
+  }, [form]);
 
   return (
     <form
