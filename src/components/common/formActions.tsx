@@ -19,13 +19,18 @@ type FormActionButtonProps<T> = {
 const CustomButton = styled(Button)<ButtonProp & ButtonProps>(
   ({ theme, isPrimary }) => ({
     flex: "1",
-    border: "1px solid black",
-    maxWidth: "200px",
+    border: `1px solid ${isPrimary ? theme.palette.primary.main : "#dce6f0"}`,
+    borderRadius: 999,
+    textTransform: "none",
+    fontWeight: 600,
+    minHeight: 46,
+    color: isPrimary ? theme.palette.primary.contrastText : theme.palette.text.secondary,
+    maxWidth: "220px",
     ...(isPrimary && {
       backgroundColor: theme.palette.primary.main,
-      color: isPrimary && theme.palette.primary.contrastText,
+      "&:hover": { backgroundColor: theme.palette.primary.dark },
     }),
-    [theme.breakpoints.down("md")]: {
+    [theme.breakpoints.down("sm")]: {
       maxWidth: "100%",
       width: "100%",
       marginBottom: "1rem",
@@ -45,11 +50,12 @@ export const FormActions = <T,>(props: FormActionButtonProps<T>) => {
     <Box
       sx={(theme) => ({
         display: "flex",
-        justifyContent: "space-between",
+        justifyContent: "flex-end",
+        gap: 1.5,
         width: "100%",
-        maxWidth: "450px",
+        maxWidth: "480px",
         margin: "0 auto",
-        [theme.breakpoints.down("md")]: {
+        [theme.breakpoints.down("sm")]: {
           flexDirection: "column",
         },
       })}

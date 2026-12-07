@@ -1,15 +1,16 @@
 import Box from "@mui/material/Box";
 import { styled } from "@mui/material/styles";
-import { blue } from "@mui/material/colors";
 import Typography from "@mui/material/Typography";
 
 type ICardProps = { title: string; amount: number };
 
 const CustomCard = styled(Box)(({ theme }) => ({
   flex: "1 1 auto",
-  backgroundColor: blue[100],
-  padding: "1rem",
-  borderRadius: "0.4rem",
+  backgroundColor: "#fff",
+  border: "1px solid #e5edf5",
+  boxShadow: "0 8px 24px rgba(37, 71, 105, 0.045)",
+  padding: "1.25rem",
+  borderRadius: "14px",
   [theme.breakpoints.down(990)]: {
     flex: "1 1 48%",
   },
@@ -21,10 +22,10 @@ const CustomCard = styled(Box)(({ theme }) => ({
 export const Card = ({ title, amount }: ICardProps) => {
   return (
     <CustomCard>
-      <Typography component="header" variant="h5">
+      <Typography component="header" variant="body2" color="text.secondary" fontWeight={600}>
         {title}
       </Typography>
-      <Typography component="p" fontSize={20}>
+      <Typography component="p" fontSize={26} fontWeight={700} color="text.primary" sx={{ mt: 1 }}>
         ${amount}
       </Typography>
     </CustomCard>

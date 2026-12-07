@@ -17,11 +17,11 @@ const FormRow = styled(FormControl)(({ theme }) => ({
   display: "flex",
   flexDirection: "row",
   justifyContent: "space-between",
-  margin: "15px 0 20px",
+  margin: "12px 0 16px",
   alignItems: "center",
-  maxWidth: "920px",
+  maxWidth: "760px",
   flexWrap: "wrap",
-  gap: 20,
+  gap: 16,
   [theme.breakpoints.down("md")]: {
     flexDirection: "column",
     maxWidth: "100%",
@@ -29,23 +29,47 @@ const FormRow = styled(FormControl)(({ theme }) => ({
 }));
 
 const InputWrapper = styled(Box)(({ theme }) => ({
-  flex: "1 1 450px",
+  flex: "1 1 420px",
   width: "100%",
   [theme.breakpoints.down("md")]: {
     width: "100%",
     maxWidth: "100%",
-    margin: "1rem 0",
+    margin: "0.5rem 0 0",
     flex: "1 1 auto",
   },
 }));
 
 const InputField = styled(TextField)(({ theme, error }) => ({
-  border: error ? `1px solid ${theme.palette.error.main}` : "1px solid #A29E9E",
-  borderRadius: "10px",
   width: "100%",
-  ".MuiInputBase-input": {
-    paddingLeft: "10px",
-    paddingRight: "10px",
+  "& .MuiOutlinedInput-root": {
+    minHeight: 48,
+    borderRadius: "12px",
+    backgroundColor: "#fff",
+    transition: "box-shadow 160ms ease",
+    "& .MuiOutlinedInput-notchedOutline": {
+      borderColor: error ? theme.palette.error.main : "#dce6f0",
+    },
+    "&:hover .MuiOutlinedInput-notchedOutline": {
+      borderColor: error ? theme.palette.error.main : "#a9c5df",
+    },
+    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+      borderColor: error ? theme.palette.error.main : theme.palette.primary.main,
+      borderWidth: 1,
+    },
+    "&.Mui-focused": {
+      boxShadow: `0 0 0 3px ${error ? "rgba(198,111,112,.12)" : "rgba(92,145,196,.12)"}`,
+    },
+  },
+  "& .MuiOutlinedInput-root.MuiInputBase-multiline": {
+    minHeight: "auto",
+    alignItems: "flex-start",
+  },
+  "& .MuiOutlinedInput-input": {
+    padding: "12px 14px",
+    color: theme.palette.text.primary,
+  },
+  "& .MuiOutlinedInput-inputMultiline": {
+    padding: 0,
   },
 }));
 
@@ -55,7 +79,7 @@ const Label = styled(InputLabel)(({ theme }) => ({
   transformOrigin: "unset",
   overflow: "unset",
   textWrap: "wrap",
-  width: "250px",
+  width: "190px",
   "& > p": {},
   [theme.breakpoints.down("md")]: {
     width: "100%",
@@ -79,15 +103,15 @@ export const Input = ({
   return (
     <FormRow fullWidth>
       {label ? (
-        <Label shrink htmlFor={id} sx={{ color: "#000000" }}>
-          <Typography component="p" sx={{ display: "flex" }}>
+        <Label shrink htmlFor={id} sx={{ color: "#40566d" }}>
+          <Typography component="p" sx={{ display: "flex", fontSize: "0.9rem", fontWeight: 600, color: "inherit" }}>
             {label}
             {required && <Typography>*</Typography>}
           </Typography>
           {subLabelText && (
             <Typography
               component="p"
-              sx={{ color: "#A29E9E", fontSize: "0.7rem" }}
+              sx={{ color: "#718198", fontSize: "0.78rem" }}
             >
               {subLabelText}
             </Typography>
@@ -100,11 +124,9 @@ export const Input = ({
           id={id}
           value={value}
           type={type}
-          variant="standard"
+          variant="outlined"
           error={error}
-          // helperText="Field is required"
           InputProps={{
-            disableUnderline: true,
             startAdornment:
               type === "number" ? (
                 <InputAdornment position="end">

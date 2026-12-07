@@ -13,12 +13,13 @@ export const BudgetsPage = () => {
   };
   return (
     <>
-      <Box
-        sx={{ display: "flex", justifyContent: "space-between", mb: "1.5rem" }}
-      >
-        <Typography variant="h5" component="header">
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, mb: 3 }}>
+        <Box>
+        <Typography variant="h4" component="h1">
           Budgets
         </Typography>
+        <Typography color="text.secondary" sx={{ mt: 0.5 }}>Plan your spending and keep goals on track.</Typography>
+        </Box>
         <Box>
           <Button
             variant="contained"
@@ -26,7 +27,7 @@ export const BudgetsPage = () => {
             onClick={handleCreateBudget}
           >
             <AddIcon sx={{ mr: "0.5rem" }} />
-            Create
+            Create budget
           </Button>
         </Box>
       </Box>

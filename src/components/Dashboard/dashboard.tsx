@@ -19,8 +19,11 @@ import { PaymentMethods } from "./PaymentMethods";
 export const Dashboard = () => {
   return (
     <Box>
-      <Typography variant="h5" component="header">
+      <Typography variant="h4" component="h1" sx={{ mb: 0.5 }}>
         Dashboard
+      </Typography>
+      <Typography color="text.secondary" sx={{ mb: 3 }}>
+        A snapshot of your finances at a glance.
       </Typography>
       <Box sx={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
         <Card title="Total Income" amount={5000} />
@@ -28,14 +31,16 @@ export const Dashboard = () => {
         <Card title="Total Savings" amount={1000} />
         <Card title="Net Worth" amount={6000} />
       </Box>
-      <Box display="flex" marginTop="1rem" flexWrap="wrap">
+      <Box display="flex" marginTop="1rem" flexWrap="wrap" sx={{ mb: 2 }}>
         <ResponsiveContainer
           width="100%"
-          height={200}
+          height={300}
           style={{
-            borderRadius: "10px",
-            boxShadow: "1px 2px 7px 0px",
-            padding: "16px",
+            borderRadius: "14px",
+            background: "#fff",
+            border: "1px solid #e5edf5",
+            boxShadow: "0 8px 24px rgba(37, 71, 105, 0.045)",
+            padding: "20px",
           }}
         >
           <LineChart
@@ -49,12 +54,12 @@ export const Dashboard = () => {
               bottom: 5,
             }}
           >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis />
+            <CartesianGrid stroke="#edf2f7" vertical={false} />
+            <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: "#8292a5", fontSize: 12 }} />
+            <YAxis tickLine={false} axisLine={false} tick={{ fill: "#8292a5", fontSize: 12 }} />
             <Tooltip />
             <Legend />
-            <Line dataKey="nw" fill="#8884d8" />
+            <Line type="monotone" dataKey="nw" name="Net worth" stroke="#6b9fce" strokeWidth={3} dot={{ fill: "#6b9fce", r: 4 }} />
           </LineChart>
         </ResponsiveContainer>
       </Box>

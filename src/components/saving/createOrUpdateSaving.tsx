@@ -115,15 +115,16 @@ const SavingForm = ({
   const cancelHandler = () => navigate("/savings");
 
   return (
-    <Paper sx={{ padding: "20px", borderRadius: "10px" }}>
-      <Typography variant="h1" sx={{ fontSize: "2rem" }}>
+    <Paper sx={{ p: { xs: 2, sm: 3.5 }, width: "100%", maxWidth: 1040, mx: "auto", borderRadius: 3 }}>
+      <Typography variant="h4" component="h1">
         {action === "CREATE" ? "Add new Saving" : "Update Saving"}
       </Typography>
-      <Typography variant="subtitle2" sx={{ color: "#A29E9E" }}>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
         Please provide the details about the saving
       </Typography>
       <Box>
         <form
+          className="finance-form"
           onSubmit={(e) => {
             e.preventDefault();
             form.handleSubmit();

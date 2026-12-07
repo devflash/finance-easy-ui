@@ -132,11 +132,12 @@ export const Signup = () => {
   return (
     <Box
       sx={{
-        height: "100vh",
-        padding: "1rem",
+        minHeight: "100vh",
+        p: { xs: 2, sm: 4 },
+        background: "radial-gradient(circle at 85% 15%, #e1eef9 0, transparent 30%), #f3f7fb",
       }}
     >
-      <Typography component="h1" sx={{ fontSize: "2.8rem", color: "#112D4E" }}>
+      <Typography component="h1" sx={{ fontSize: "1.5rem", fontWeight: 800, letterSpacing: "-0.04em", color: "#477eaf" }}>
         Finance Easy
       </Typography>
 
@@ -144,17 +145,17 @@ export const Signup = () => {
         sx={{
           width: "100%",
           maxWidth: "420px",
-          padding: "2rem 1rem",
-          margin: "50px auto 0",
+          padding: { xs: "2rem 1.25rem", sm: "2.5rem" },
+          margin: { xs: "3rem auto 0", sm: "5rem auto 0" },
           justifySelf: "center",
         }}
       >
-        <Typography component="p" textAlign="center" fontSize="1.5rem">
+        <Typography component="h2" textAlign="center" fontSize="1.5rem" fontWeight={650}>
           Enter your details to create an account
         </Typography>
         <Typography component="p" textAlign="center">
           Already have an account?{" "}
-          <Link to="/login" style={{ color: "#1976d2", display: "inline" }}>
+          <Link to="/login" style={{ color: "#477eaf", display: "inline", fontWeight: 600 }}>
             Login
           </Link>
         </Typography>

@@ -23,9 +23,9 @@ const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
   },
   [`& .${linearProgressClasses.bar}`]: {
     borderRadius: 5,
-    backgroundColor: "#66bb6a",
+    backgroundColor: "#77b9ad",
     ...theme.applyStyles("dark", {
-      backgroundColor: "#66bb6a",
+      backgroundColor: "#77b9ad",
     }),
   },
 }));
@@ -33,26 +33,26 @@ const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
 export const BudgetOverview = () => {
   return (
     <Box>
-      <Typography component="h4" variant="h4">
+      <Typography component="h1" variant="h4" sx={{ mb: 0.5 }}>
         Budget
-        <Typography>01-01-2025 / 31-01-2025</Typography>
       </Typography>
-      <Box display="flex" gap="1rem">
-        <Box flex="1 1 65%">
+      <Typography color="text.secondary" sx={{ mb: 3 }}>01-01-2025 / 31-01-2025</Typography>
+      <Box display="flex" flexWrap="wrap" gap="1rem">
+        <Box flex="2 1 440px" minWidth={0}>
           <Card />
           <Card />
           <Card />
         </Box>
-        <Box flex="1 1 45%">
-          <Box bgcolor="#fff" padding="1rem" borderRadius="10px">
+        <Box flex="1 1 300px" minWidth={0}>
+            <Box bgcolor="#fff" padding="1rem" border="1px solid #e5edf5" borderRadius="14px" boxShadow="0 8px 24px rgba(37, 71, 105, 0.045)">
             <Box
               textAlign="center"
               padding="25px 0"
-              bgcolor="#cdf9ca"
+              bgcolor="#e6f3ef"
               margin="1rem 0"
             >
-              <Typography color="#008600">$100</Typography>
-              <Typography color="#008600">Left to budget</Typography>
+              <Typography color="#548f83" fontWeight={700}>$100</Typography>
+              <Typography color="#548f83">Left to budget</Typography>
             </Box>
             <Typography textAlign="center">Budget Summary</Typography>
 
@@ -81,7 +81,7 @@ export const BudgetOverview = () => {
 
 export const Card = () => {
   return (
-    <Box bgcolor="#fff" padding="1rem" borderRadius="10px" marginBottom="1rem">
+    <Box bgcolor="#fff" border="1px solid #e5edf5" boxShadow="0 8px 24px rgba(37, 71, 105, 0.045)" padding="1.25rem" borderRadius="14px" marginBottom="1rem">
       <Typography component="p" fontSize="1.2rem">
         Clothing
       </Typography>

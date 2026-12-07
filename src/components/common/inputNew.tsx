@@ -9,18 +9,16 @@ export type CustomInputProps = InputProps & {
   errorText?: string;
 };
 const BootstrapInput = styled(Input)(({ theme, error }) => ({
-  "label + &": {
-    marginTop: theme.spacing(3),
-  },
   "& .MuiInputBase-input": {
-    borderRadius: 10,
+    borderRadius: 12,
     position: "relative",
-    backgroundColor: "#FFF",
+    backgroundColor: "#fff",
     border: "1px solid",
-    borderColor: error ? theme.palette.error.main : "#E0E3E7",
-    fontSize: 16,
+    borderColor: error ? theme.palette.error.main : "#d4dfeb",
+    color: theme.palette.text.primary,
+    fontSize: "0.95rem",
     width: "100%",
-    padding: "8px 12px",
+    padding: "11px 14px",
     transition: theme.transitions.create([
       "border-color",
       "background-color",
@@ -40,7 +38,7 @@ const BootstrapInput = styled(Input)(({ theme, error }) => ({
       '"Segoe UI Symbol"',
     ].join(","),
     "&:focus": {
-      boxShadow: `${alpha(theme.palette.primary.main, 0.25)} 0 0 0 0.2rem`,
+      boxShadow: `${alpha(theme.palette.primary.main, 0.14)} 0 0 0 3px`,
       borderColor: error
         ? theme.palette.error.dark
         : theme.palette.primary.main,
@@ -60,8 +58,15 @@ export const CustomInput = (props: CustomInputProps) => {
         shrink
         htmlFor={id}
         sx={(theme) => ({
-          fontSize: "1.3rem",
-          color: theme.palette.primary.main,
+          position: "static",
+          transform: "none",
+          display: "block",
+          marginBottom: 0.75,
+          fontSize: "0.88rem",
+          lineHeight: 1.35,
+          fontWeight: 650,
+          color: theme.palette.text.primary,
+          "&.Mui-focused": { color: theme.palette.text.primary },
         })}
         required={required}
       >
@@ -71,8 +76,9 @@ export const CustomInput = (props: CustomInputProps) => {
       {errorText ? (
         <FormHelperText
           sx={{
-            fontSize: "0.8rem",
-            pl: "0.5rem",
+            fontSize: "0.78rem",
+            pl: "0.25rem",
+            mt: 0.75,
             color: (theme) => theme.palette.error.main,
           }}
         >

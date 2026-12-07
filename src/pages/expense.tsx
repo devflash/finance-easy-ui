@@ -3,7 +3,7 @@ import IconButton from "@mui/material/IconButton";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import AddIcon from "@mui/icons-material/Add";
-import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
 import { Expenses } from "../components/expense/expenses";
 import { useNavigate } from "react-router-dom";
 import { useGlobalState } from "../hooks/useGlobalState";
@@ -16,16 +16,17 @@ export const ExpensePage = () => {
     navigate("/expense/create");
   };
   return (
-    <>
-      <Box
-        sx={{ display: "flex", justifyContent: "space-between", mb: "1.5rem" }}
-      >
-        <Typography variant="h5" component="header">
+      <>
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, mb: 3 }}>
+        <Box>
+        <Typography variant="h4" component="h1">
           Expenses
         </Typography>
+        <Typography color="text.secondary" sx={{ mt: 0.5 }}>Keep a clear view of your spending.</Typography>
+        </Box>
         <Box>
-          <IconButton onClick={() => setOpenDialog(true)}>
-            <FilterAltIcon />
+          <IconButton aria-label="Filter expenses" onClick={() => setOpenDialog(true)} sx={{ mr: 1, bgcolor: "primary.light", color: "primary.dark" }}>
+            <TuneRoundedIcon />
           </IconButton>
           <Button
             variant="contained"
@@ -33,7 +34,7 @@ export const ExpensePage = () => {
             onClick={handleCreateExpense}
           >
             <AddIcon sx={{ mr: "0.5rem" }} />
-            Create
+            Add expense
           </Button>
         </Box>
       </Box>

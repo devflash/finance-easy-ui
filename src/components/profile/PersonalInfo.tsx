@@ -34,6 +34,7 @@ export const PersonalInfo = () => {
         Profile
       </Typography>
       <form
+        className="finance-form"
         onSubmit={(e) => {
           e.preventDefault();
           form.handleSubmit();

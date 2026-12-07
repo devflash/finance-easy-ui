@@ -80,8 +80,9 @@ export const CreateBudget = () => {
   const cancelHandler = () => navigate("/budgets");
 
   return (
-    <Paper sx={{ padding: "20px", borderRadius: "10px" }}>
-      <Typography>Create Budget</Typography>
+    <Paper sx={{ p: { xs: 2, sm: 3.5 }, width: "100%", maxWidth: 1040, mx: "auto", borderRadius: 3 }}>
+      <Typography variant="h4" component="h1" sx={{ mb: 0.5 }}>Create budget</Typography>
+      <Typography variant="body2" color="text.secondary">Set a date range and allocate amounts by category.</Typography>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -90,11 +91,12 @@ export const CreateBudget = () => {
       >
         <Box>
           <Box
-            maxWidth="450px"
-            width="80%"
+            maxWidth="700px"
+            width="100%"
             margin="0 auto"
             display="flex"
-            gap="0.8rem"
+            gap="1.5rem"
+            sx={{ "& > .MuiFormControl-root": { flex: 1, minWidth: 0, margin: 0 } }}
           >
             <form.Field
               name="startDate"
@@ -149,10 +151,10 @@ export const CreateBudget = () => {
 
             <Box
               display="flex"
-              width="90%"
-              justifyContent="center"
-              border="1px solid lightgray"
-              borderRadius="10px"
+              width="100%"
+              justifyContent="flex-start"
+              border="1px solid #e5edf5"
+              borderRadius="14px"
               padding="1rem"
               margin="1rem auto"
               gap="1rem"
@@ -173,7 +175,8 @@ export const CreateBudget = () => {
                       <Box
                         key={category}
                         boxShadow="rgba(0,0,0,0.2) 0px 1px 4px"
-                        bgcolor="#f3908e"
+              bgcolor="#f3f7fb"
+              border="1px solid #e5edf5"
                         padding="1rem"
                         borderRadius="10px"
                         flex="1 1 25%"
@@ -184,7 +187,8 @@ export const CreateBudget = () => {
                         <Box
                           height="50px"
                           width="50px"
-                          border="2px solid grey"
+                          border="1px solid #c8d8e8"
+                          color="#5c91c4"
                           borderRadius="100%"
                           display="flex"
                           alignItems="center"
