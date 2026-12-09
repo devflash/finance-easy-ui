@@ -17,15 +17,17 @@ type FormActionButtonProps<T> = {
 };
 
 const CustomButton = styled(Button)<ButtonProp & ButtonProps>(
-  ({ theme, isPrimary }) => ({
+  ({ theme, isPrimary, fullWidth }) => ({
     flex: "1",
     border: `1px solid ${isPrimary ? theme.palette.primary.main : "#dce6f0"}`,
     borderRadius: 999,
     textTransform: "none",
     fontWeight: 600,
     minHeight: 46,
-    color: isPrimary ? theme.palette.primary.contrastText : theme.palette.text.secondary,
-    maxWidth: "220px",
+    color: isPrimary
+      ? theme.palette.primary.contrastText
+      : theme.palette.text.secondary,
+    maxWidth: fullWidth ? "100%" : "220px",
     ...(isPrimary && {
       backgroundColor: theme.palette.primary.main,
       "&:hover": { backgroundColor: theme.palette.primary.dark },
@@ -69,6 +71,7 @@ export const FormActions = <T,>(props: FormActionButtonProps<T>) => {
         disabled={props.disabled}
         loading={props.loading}
         form={props.formId}
+        fullWidth={!showCancel}
       >
         {submitBtnLabel}
       </CustomButton>
