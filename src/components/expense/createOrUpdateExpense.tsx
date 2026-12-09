@@ -121,7 +121,15 @@ const ExpenseForm = ({
   const cancelHandler = () => navigate("/expenses");
 
   return (
-    <Paper sx={{ p: { xs: 2, sm: 3.5 }, width: "100%", maxWidth: 1040, mx: "auto", borderRadius: 3 }}>
+    <Paper
+      sx={{
+        p: { xs: 2, sm: 3.5 },
+        width: "100%",
+        maxWidth: 1040,
+        mx: "auto",
+        borderRadius: 3,
+      }}
+    >
       <Typography variant="h4" component="h1">
         {action === "CREATE" ? "Add new Expense" : "Update Expense"}
       </Typography>
@@ -144,7 +152,6 @@ const ExpenseForm = ({
                 value={state.value}
                 required
                 label="Recipient Name"
-                subLabelText="Please enter the Recipient's name"
                 onChange={(e) => handleChange(e.target.value)}
                 error={!state?.meta?.isValid}
                 errorText={state?.meta?.errors.join(", ")}
@@ -162,7 +169,6 @@ const ExpenseForm = ({
                 value={state.value}
                 required
                 label="Amount"
-                subLabelText="Please enter the amout sent"
                 onChange={(e) => handleChange(e.target.value)}
                 error={!state?.meta?.isValid}
                 errorText={state?.meta?.errors.join(", ")}
@@ -264,7 +270,6 @@ const ExpenseForm = ({
                 value={state.value}
                 required
                 label="Description"
-                subLabelText="Please enter the short description about the expense"
                 multiline
                 rows={4}
                 maxRows={4}
@@ -285,7 +290,6 @@ const ExpenseForm = ({
                 value={state.value}
                 required
                 label="Expense Date"
-                subLabelText="Please select the date when the expense is made"
                 type="date"
                 onChange={(e) => handleChange(e.target.value)}
                 error={!state?.meta?.isValid}

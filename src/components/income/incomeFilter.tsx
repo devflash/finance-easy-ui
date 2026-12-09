@@ -1,10 +1,10 @@
-import { Dialog } from "../common/dialog";
-import { useForm, FormData, FormState } from "../../hooks/useForm";
+import { FormDialog } from "../common/formDialog";
 import Box from "@mui/material/Box";
 import { Input } from "../common/input";
 import { CustomSelect } from "../common/select";
 import { useSearchParams } from "react-router-dom";
 import { useGlobalState } from "../../hooks/useGlobalState";
+import { DialogKeys } from "../../utils/constants";
 
 type IIncomeFilter = {
   source: string;
@@ -12,99 +12,95 @@ type IIncomeFilter = {
   startDate: string;
   endDate: string;
 };
-const initialState: FormState<IIncomeFilter> = {
-  data: {
-    source: "",
-    category: "",
-    endDate: "",
-    startDate: "",
-  },
-};
-
-const formInputs: FormData<IIncomeFilter> = {
-  source: {
-    name: "source",
-    render: (state, onChange) => (
-      <Input
-        value={state.data?.source}
-        name="source"
-        label="Income source"
-        onChange={onChange}
-      />
-    ),
-  },
-  category: {
-    name: "category",
-    render: (state, onChange) => (
-      <CustomSelect
-        name="category"
-        value={state.data?.category}
-        label="Category"
-        options={[{ label: "Salary", value: "salary" }]}
-        onChange={onChange}
-      />
-    ),
-  },
-  startDate: {
-    name: "startDate",
-    render: (state, onChange) => (
-      <Input
-        name="startDate"
-        value={state.data?.startDate}
-        label="Start Date"
-        type="date"
-        onChange={onChange}
-      />
-    ),
-  },
-  endDate: {
-    name: "endDate",
-    render: (state, onChange) => (
-      <Input
-        name="endDate"
-        value={state.data?.endDate}
-        label="End Date"
-        type="date"
-        onChange={onChange}
-      />
-    ),
-  },
+const initialState: IIncomeFilter = {
+  source: "",
+  category: "",
+  endDate: "",
+  startDate: "",
 };
 
 export const IncomeFilter = () => {
-  const { setOpenDialog } = useGlobalState();
-  const { formState, handleValueChange } = useForm(formInputs, initialState);
+  const { setOpenDialogKey } = useGlobalState();
   const [, setSearchParams] = useSearchParams();
 
-  const filterHandler = () => {
+  const filterHandler = (data: IIncomeFilter) => {
     const query: Partial<IIncomeFilter> = {};
-    if (formState.data) {
-      for (const entry of Object.entries(formState.data)) {
-        const key = entry[0] as keyof typeof formState.data;
+    if (data) {
+      for (const entry of Object.entries(data)) {
+        const key = entry[0] as keyof typeof data;
         const value = entry[1];
-        if (formState.data[key]) {
+        if (data[key]) {
           query[key] = value;
         }
       }
     }
     setSearchParams(query);
-    setOpenDialog(false);
+    setOpenDialogKey("");
   };
 
   return (
-    <Dialog
-      dialogTitle="Filter incomes"
+    <FormDialog
+      dialogTitle="Filter savings"
       dialogBtnLabel="Filter"
-      dialogBtnHandler={filterHandler}
-    >
-      <Box>
-        {formInputs.source.render(formState, handleValueChange)}
-        {formInputs.category.render(formState, handleValueChange)}
-        <Box sx={{ display: "flex", gap: 5 }}>
-          {formInputs.startDate.render(formState, handleValueChange)}
-          {formInputs.endDate.render(formState, handleValueChange)}
-        </Box>
-      </Box>
-    </Dialog>
+      dialogKey={DialogKeys.INCOME_FILTER}
+      initialValues={initialState}
+      formId={DialogKeys.INCOME_FILTER}
+      onSubmit={({ value }) => filterHandler(value)}
+      renderForm={(form) => {
+        return (
+          <Box>
+            <form.Field
+              name="source"
+              children={({ state, handleChange }) => (
+                <Input
+                  value={state.value}
+                  name="source"
+                  label="Income source"
+                  onChange={(e) => handleChange(e.target.value)}
+                />
+              )}
+            />
+            <form.Field
+              name="category"
+              children={({ state, handleChange }) => (
+                <CustomSelect
+                  name="category"
+                  value={state.value}
+                  label="Category"
+                  options={[{ label: "Salary", value: "salary" }]}
+                  onChange={(e) => handleChange(e.target.value)}
+                />
+              )}
+            />
+            <Box sx={{ display: "flex", gap: 5 }}>
+              <form.Field
+                name="startDate"
+                children={({ state, handleChange }) => (
+                  <Input
+                    name="startDate"
+                    value={state.value}
+                    label="Start Date"
+                    type="date"
+                    onChange={(e) => handleChange(e.target.value)}
+                  />
+                )}
+              />
+              <form.Field
+                name="endDate"
+                children={({ state, handleChange }) => (
+                  <Input
+                    name="endDate"
+                    value={state.value}
+                    label="End Date"
+                    type="date"
+                    onChange={(e) => handleChange(e.target.value)}
+                  />
+                )}
+              />
+            </Box>
+          </Box>
+        );
+      }}
+    />
   );
 };

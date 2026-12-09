@@ -8,25 +8,40 @@ import { Savings } from "../components/saving/savings";
 import { useNavigate } from "react-router-dom";
 import { useGlobalState } from "../hooks/useGlobalState";
 import { SavingFilter } from "../components/saving/savingFilter";
+import { DialogKeys } from "../utils/constants";
 
 export const SavingPage = () => {
   const navigate = useNavigate();
-  const { setOpenDialog } = useGlobalState();
+  const { setOpenDialogKey } = useGlobalState();
   const handleCreateIncome = () => {
     navigate("/saving/create");
   };
 
   return (
     <>
-      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, mb: 3 }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 2,
+          mb: 3,
+        }}
+      >
         <Box>
-        <Typography variant="h4" component="h1">
-          Savings
-        </Typography>
-        <Typography color="text.secondary" sx={{ mt: 0.5 }}>Track the progress of your investments.</Typography>
+          <Typography variant="h4" component="h1">
+            Savings
+          </Typography>
+          <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+            Track the progress of your investments.
+          </Typography>
         </Box>
         <Box>
-          <IconButton aria-label="Filter savings" onClick={() => setOpenDialog(true)} sx={{ mr: 1, bgcolor: "primary.light", color: "primary.dark" }}>
+          <IconButton
+            aria-label="Filter savings"
+            onClick={() => setOpenDialogKey(DialogKeys.SAVINGS_FILTER)}
+            sx={{ mr: 1, bgcolor: "primary.light", color: "primary.dark" }}
+          >
             <TuneRoundedIcon />
           </IconButton>
           <Button
@@ -41,7 +56,6 @@ export const SavingPage = () => {
       </Box>
       <SavingFilter />
       <Savings />
-      {/* <IncomeOverview /> */}
     </>
   );
 };

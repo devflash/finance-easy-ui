@@ -1,15 +1,15 @@
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import { CustomInput } from "./common/inputNew";
+import { CustomInput } from "../common/inputNew";
 
-import { CustomSelect } from "./common/select";
-import { FormActions } from "./common/formActions";
+import { CustomSelect } from "../common/select";
+import { FormActions } from "../common/formActions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createIncomes, updateIncomes } from "../services/incomeService";
+import { createIncomes, updateIncomes } from "../../services/incomeService";
 import { useNavigate } from "react-router-dom";
-import { IIncome, IncomeData, IncomeFormState } from "../utils/types";
-import { useGetIncomeById } from "../hooks/income/useGetIncomeById";
+import { IIncome, IncomeData, IncomeFormState } from "../../utils/types";
+import { useGetIncomeById } from "../../hooks/income/useGetIncomeById";
 import { useParams } from "react-router-dom";
 import { useForm } from "@tanstack/react-form";
 
@@ -50,7 +50,7 @@ const CreateIncome = () => {
 const UpdateIncome = () => {
   const { incomeId } = useParams();
   const { data, isLoading } = useGetIncomeById(incomeId ? incomeId : "");
-  console.log(data);
+
   const initialState = {
     source: data?.source || "",
     amount: String(data?.amount) || "",
@@ -115,7 +115,15 @@ const IncomeForm = ({
   const cancelHandler = () => navigate("/incomes");
 
   return (
-    <Paper sx={{ p: { xs: 2, sm: 3.5 }, width: "100%", maxWidth: 1040, mx: "auto", borderRadius: 3 }}>
+    <Paper
+      sx={{
+        p: { xs: 2, sm: 3.5 },
+        width: "100%",
+        maxWidth: 1040,
+        mx: "auto",
+        borderRadius: 3,
+      }}
+    >
       <Typography variant="h4" component="h1">
         {action === "CREATE" ? "Add new Income" : "Update Income"}
       </Typography>

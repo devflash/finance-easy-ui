@@ -9,10 +9,11 @@ import { useGlobalState } from "../hooks/useGlobalState";
 import { IncomeFilter } from "../components/income/incomeFilter";
 import { IncomeOverview } from "../components/income/incomeOverview";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
+import { DialogKeys } from "../utils/constants";
 
 export const IncomePage = () => {
   const navigate = useNavigate();
-  const { setOpenDialog } = useGlobalState();
+  const { setOpenDialogKey } = useGlobalState();
   const handleCreateIncome = () => {
     navigate("/income/create");
   };
@@ -35,9 +36,25 @@ export const IncomePage = () => {
         },
       }}
     >
-      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, mb: 3 }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 2,
+          mb: 3,
+        }}
+      >
         <Box>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700, letterSpacing: "-0.035em", color: "#24364b" }}>
+          <Typography
+            variant="h4"
+            component="h1"
+            sx={{
+              fontWeight: 700,
+              letterSpacing: "-0.035em",
+              color: "#24364b",
+            }}
+          >
             Income
           </Typography>
           <Typography sx={{ mt: 0.5, color: "#718198" }}>
@@ -47,8 +64,13 @@ export const IncomePage = () => {
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <IconButton
             aria-label="Filter incomes"
-            onClick={() => setOpenDialog(true)}
-            sx={{ bgcolor: "#e8f1fa", color: "#527da7", borderRadius: 2, "&:hover": { bgcolor: "#dceaf7" } }}
+            onClick={() => setOpenDialogKey(DialogKeys.INCOME_FILTER)}
+            sx={{
+              bgcolor: "#e8f1fa",
+              color: "#527da7",
+              borderRadius: 2,
+              "&:hover": { bgcolor: "#dceaf7" },
+            }}
           >
             <TuneRoundedIcon />
           </IconButton>
@@ -56,13 +78,24 @@ export const IncomePage = () => {
             variant="contained"
             onClick={handleCreateIncome}
             startIcon={<AddIcon />}
-            sx={{ px: 2, py: 1.15, borderRadius: 2, textTransform: "none", fontWeight: 600, bgcolor: "#5c91c4", boxShadow: "none", "&:hover": { bgcolor: "#477eaf", boxShadow: "none" } }}
+            sx={{
+              px: 2,
+              py: 1.15,
+              borderRadius: 2,
+              textTransform: "none",
+              fontWeight: 600,
+              bgcolor: "#5c91c4",
+              boxShadow: "none",
+              "&:hover": { bgcolor: "#477eaf", boxShadow: "none" },
+            }}
           >
             Add income
           </Button>
         </Box>
       </Box>
+
       <IncomeFilter />
+
       <Incomes />
       <IncomeOverview />
     </Box>
