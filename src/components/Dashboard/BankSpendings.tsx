@@ -11,7 +11,7 @@ import Divider from "@mui/material/Divider";
 
 export const BankSpendings = () => {
   return (
-    <Box marginTop="1rem">
+    <Box sx={{ marginTop: "1rem" }}>
       <Accordion defaultExpanded>
         <AccordionSummary
           expandIcon={<ExpandMoreIcon />}
@@ -25,10 +25,7 @@ export const BankSpendings = () => {
             <ListItem alignItems="flex-start">
               <ListItemText
                 primary={
-                  <Box
-                    display="flex"
-                    justifyContent="space-between"
-                    alignItems="center"
+                  <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
                   >
                     <Typography
                       component="span"
@@ -55,10 +52,7 @@ export const BankSpendings = () => {
             <ListItem alignItems="flex-start">
               <ListItemText
                 primary={
-                  <Box
-                    display="flex"
-                    justifyContent="space-between"
-                    alignItems="center"
+                  <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
                   >
                     <Typography
                       component="span"

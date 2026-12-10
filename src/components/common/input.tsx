@@ -126,13 +126,15 @@ export const Input = ({
           type={type}
           variant="outlined"
           error={error}
-          InputProps={{
-            startAdornment:
+          slotProps={{
+            input: {
+              startAdornment:
               type === "number" ? (
                 <InputAdornment position="end">
                   <CurrencyRupeeIcon />
                 </InputAdornment>
               ) : null,
+            },
           }}
           onChange={onChange}
           {...rest}

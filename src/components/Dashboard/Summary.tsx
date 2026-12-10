@@ -18,17 +18,14 @@ export const Summary = () => {
           borderRadius: "10px",
         }}
       >
-        <Typography component="h5" variant="h5" paddingLeft="1rem">
+        <Typography component="h5" variant="h5" sx={{ pl: 2 }}>
           Summary
         </Typography>
 
         <ListItem alignItems="flex-start">
           <ListItemText
             primary={
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
+              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
               >
                 <Typography
                   component="span"
@@ -52,10 +49,7 @@ export const Summary = () => {
         <ListItem alignItems="flex-start">
           <ListItemText
             primary={
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
+              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
               >
                 <Typography
                   component="span"
@@ -79,10 +73,7 @@ export const Summary = () => {
         <ListItem alignItems="flex-start">
           <ListItemText
             primary={
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
+              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
               >
                 <Typography
                   component="span"
@@ -106,10 +97,7 @@ export const Summary = () => {
         <ListItem alignItems="flex-start">
           <ListItemText
             primary={
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
+              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
               >
                 <Typography
                   component="span"
@@ -133,10 +121,7 @@ export const Summary = () => {
         <ListItem alignItems="flex-start">
           <ListItemText
             primary={
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
+              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
               >
                 <Typography
                   component="span"
@@ -160,10 +145,7 @@ export const Summary = () => {
         <ListItem alignItems="flex-start">
           <ListItemText
             primary={
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
+              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
               >
                 <Typography
                   component="span"
@@ -187,10 +169,7 @@ export const Summary = () => {
         <ListItem alignItems="flex-start">
           <ListItemText
             primary={
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
+              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
               >
                 <Typography
                   component="span"

@@ -12,7 +12,7 @@ import { ProfilePage } from "../pages/Profile.tsx";
 import { CreateBudget } from "../components/budget/createBudget.tsx";
 import { BudgetOverviewPage } from "../pages/budgetOverviewPage.tsx";
 import { ReportsPage } from "../pages/reportsPage.tsx";
-export const router = createBrowserRouter([
+export const router: ReturnType<typeof createBrowserRouter> = createBrowserRouter([
   {
     path: "/login",
     element: <LoginPage />,

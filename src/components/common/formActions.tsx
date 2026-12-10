@@ -6,7 +6,7 @@ type ButtonProp = {
   isPrimary?: boolean;
 };
 
-type FormActionButtonProps<T> = {
+type FormActionButtonProps = {
   showCancel?: boolean;
   submitBtnLabel?: string;
   cancelBtnLabel?: string;
@@ -40,7 +40,7 @@ const CustomButton = styled(Button)<ButtonProp & ButtonProps>(
   }),
 );
 
-export const FormActions = <T,>(props: FormActionButtonProps<T>) => {
+export const FormActions = (props: FormActionButtonProps) => {
   const {
     submitBtnLabel,
     cancelBtnClick,

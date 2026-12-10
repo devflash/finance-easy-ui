@@ -9,11 +9,6 @@ import { Filters } from "../Filters";
 import { PAGE_LIMIT } from "../../utils/util";
 import { TableActions } from "../common/table/TableActions";
 
-const SavingTypeLabel = {
-  fd: "Fixed deposit",
-  mf: "Mutual fund",
-};
-
 const SavingActions = ({ savingId }: { savingId: string }) => {
   const navigate = useNavigate();
   return (
@@ -33,9 +28,7 @@ const columns: Column<ISaving>[] = [
     id: "type",
     label: "Type",
     render: (saving) => (
-      <span>
-        {SavingTypeLabel[saving.investmentType as keyof typeof SavingTypeLabel]}
-      </span>
+      <span>{saving.category}</span>
     ),
   },
   {

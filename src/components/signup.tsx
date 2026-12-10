@@ -74,13 +74,11 @@ export const Signup = () => {
       >
         <Typography
           component="h2"
-          textAlign="center"
-          fontSize="1.5rem"
-          fontWeight={650}
+          sx={{ textAlign: "center", fontSize: "1.5rem", fontWeight: 650 }}
         >
           Enter your details to create an account
         </Typography>
-        <Typography component="p" textAlign="center">
+        <Typography component="p" sx={{ textAlign: "center" }}>
           Already have an account?{" "}
           <Link
             to="/login"
@@ -185,7 +183,7 @@ export const Signup = () => {
               selector={(state) => [state.canSubmit, state.isSubmitting]}
               children={([canSubmit, isSubmitting]) => (
                 <>
-                  <FormActions<ISignupState>
+                  <FormActions
                     submitBtnLabel="Signup"
                     showCancel={false}
                     disabled={!canSubmit}

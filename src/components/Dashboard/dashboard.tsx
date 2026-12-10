@@ -31,7 +31,7 @@ export const Dashboard = () => {
         <Card title="Total Savings" amount={1000} />
         <Card title="Net Worth" amount={6000} />
       </Box>
-      <Box display="flex" marginTop="1rem" flexWrap="wrap" sx={{ mb: 2 }}>
+      <Box sx={[{ mb: 2 }, { display: "flex", marginTop: "1rem", flexWrap: "wrap" }]}>
         <ResponsiveContainer
           width="100%"
           height={300}
@@ -64,14 +64,11 @@ export const Dashboard = () => {
         </ResponsiveContainer>
       </Box>
       <Box
-        sx={(theme) => ({
+        sx={[(theme) => ({
           [theme.breakpoints.down(990)]: {
             flexDirection: "column",
           },
-        })}
-        display="flex"
-        gap="1rem"
-        flexWrap="wrap"
+        }), { display: "flex", gap: "1rem", flexWrap: "wrap" }]}
       >
         <BudgetSummary />
         <Summary />

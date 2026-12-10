@@ -26,10 +26,10 @@ export const Login = () => (
         justifySelf: "center",
       }}
     >
-      <Typography component="h2" textAlign="center" fontSize="1.5rem" fontWeight={650}>
+      <Typography component="h2" sx={{ textAlign: "center", fontSize: "1.5rem", fontWeight: 650 }}>
         Log in to your account
       </Typography>
-      <Typography component="p" textAlign="center">
+      <Typography component="p" sx={{ textAlign: "center" }}>
         Don't have an account?{" "}
         <Link to="/signup" style={{ color: "#477eaf", display: "inline", fontWeight: 600 }}>
           Sign up

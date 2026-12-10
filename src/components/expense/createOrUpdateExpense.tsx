@@ -305,7 +305,7 @@ const ExpenseForm = ({
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (
               <>
-                <FormActions<ExpenseFormState>
+                <FormActions
                   submitBtnLabel="Create Expense"
                   cancelBtnClick={cancelHandler}
                   disabled={!canSubmit}

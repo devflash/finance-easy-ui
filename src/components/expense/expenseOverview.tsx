@@ -19,14 +19,14 @@ import {
 
 export const ExpenseOverview = () => {
   return (
-    <Box marginTop="2rem">
+    <Box sx={{ marginTop: "2rem" }}>
       <Typography variant="h6" component="h2" sx={{ color: "#30465e", fontWeight: 650 }}>
         Expense overview
       </Typography>
       <Typography sx={{ color: "#718198", fontSize: "0.9rem", mb: 1.5 }}>
         See how your spending changes over time and by category.
       </Typography>
-      <Box display="flex" flexWrap="wrap" gap="1rem" marginTop="1rem" alignItems="center">
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginTop: "1rem", alignItems: "center" }}>
         <ResponsiveContainer
           height={400}
           style={{

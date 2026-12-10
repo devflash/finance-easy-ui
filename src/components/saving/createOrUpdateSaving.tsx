@@ -2,17 +2,11 @@ import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import { useForm } from "@tanstack/react-form";
-import { Input } from "../common/input";
 import { CustomSelect } from "../common/select";
 import { FormActions } from "../common/formActions";
-import {
-  useMutation,
-  UseMutationResult,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createSavings, updateSaving } from "../../services/savingService";
 import { useNavigate } from "react-router-dom";
-import { FormData, FormState } from "../../hooks/useForm";
 import { ISaving, SavingData } from "../../utils/types";
 import { useGetSavingById } from "../../hooks/saving/useGetSavingById";
 import { useParams } from "react-router-dom";
@@ -212,7 +206,7 @@ const SavingForm = ({
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (
               <>
-                <FormActions<SavingData>
+                <FormActions
                   submitBtnLabel="Create Saving"
                   cancelBtnClick={cancelHandler}
                   disabled={!canSubmit}

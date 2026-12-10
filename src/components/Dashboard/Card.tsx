@@ -22,10 +22,10 @@ const CustomCard = styled(Box)(({ theme }) => ({
 export const Card = ({ title, amount }: ICardProps) => {
   return (
     <CustomCard>
-      <Typography component="header" variant="body2" color="text.secondary" fontWeight={600}>
+      <Typography component="header" variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
         {title}
       </Typography>
-      <Typography component="p" fontSize={26} fontWeight={700} color="text.primary" sx={{ mt: 1 }}>
+      <Typography component="p" color="text.primary" sx={{ mt: 1, fontSize: 26, fontWeight: 700 }}>
         ${amount}
       </Typography>
     </CustomCard>

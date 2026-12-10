@@ -25,13 +25,13 @@ export const BudgetSummary = () => {
       }}
     >
       <Box>
-        <Box display="flex" justifyContent="space-between">
+        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography component="h5" variant="h5">
             Budget
           </Typography>
           <Chip label="On Track" color="success" />
         </Box>
-        <Box display="flex" justifyContent="center" gap="0.8rem">
+        <Box sx={{ display: "flex", justifyContent: "center", gap: "0.8rem" }}>
           <Box>
             <Typography component="p" align="center">
               $1200

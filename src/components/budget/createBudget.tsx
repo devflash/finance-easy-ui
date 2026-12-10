@@ -91,12 +91,7 @@ export const CreateBudget = () => {
       >
         <Box>
           <Box
-            maxWidth="700px"
-            width="100%"
-            margin="0 auto"
-            display="flex"
-            gap="1.5rem"
-            sx={{ "& > .MuiFormControl-root": { flex: 1, minWidth: 0, margin: 0 } }}
+            sx={[{ "& > .MuiFormControl-root": { flex: 1, minWidth: 0, margin: 0 } }, { maxWidth: "700px", width: "100%", margin: "0 auto", display: "flex", gap: "1.5rem" }]}
           >
             <form.Field
               name="startDate"
@@ -136,7 +131,7 @@ export const CreateBudget = () => {
             />
           </Box>
           <Box>
-            <Box display="flex" justifyContent="space-between">
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
               <Typography>Allocate Budget</Typography>
               <Button
                 variant="outlined"
@@ -149,16 +144,7 @@ export const CreateBudget = () => {
               </Button>
             </Box>
 
-            <Box
-              display="flex"
-              width="100%"
-              justifyContent="flex-start"
-              border="1px solid #e5edf5"
-              borderRadius="14px"
-              padding="1rem"
-              margin="1rem auto"
-              gap="1rem"
-              flexWrap="wrap"
+            <Box sx={{ display: "flex", width: "100%", justifyContent: "flex-start", border: "1px solid #e5edf5", borderRadius: "14px", padding: "1rem", margin: "1rem auto", gap: "1rem", flexWrap: "wrap" }}
             >
               <form.Field name="budget" mode="array">
                 {(field) => {
@@ -173,32 +159,14 @@ export const CreateBudget = () => {
                   return field.state.value.map(
                     ({ category, budget, type }, index) => (
                       <Box
-                        key={category}
-                        boxShadow="rgba(0,0,0,0.2) 0px 1px 4px"
-              bgcolor="#f3f7fb"
-              border="1px solid #e5edf5"
-                        padding="1rem"
-                        borderRadius="10px"
-                        flex="1 1 25%"
-                        display="flex"
-                        gap="1rem"
-                        maxWidth="500px"
+                        key={category} sx={{ boxShadow: "rgba(0,0,0,0.2) 0px 1px 4px", bgcolor: "#f3f7fb", border: "1px solid #e5edf5", padding: "1rem", borderRadius: "10px", flex: "1 1 25%", display: "flex", gap: "1rem", maxWidth: "500px" }}
                       >
-                        <Box
-                          height="50px"
-                          width="50px"
-                          border="1px solid #c8d8e8"
-                          color="#5c91c4"
-                          borderRadius="100%"
-                          display="flex"
-                          alignItems="center"
-                          justifyContent="center"
-                          alignSelf="center"
+                        <Box sx={{ height: "50px", width: "50px", border: "1px solid #c8d8e8", color: "#5c91c4", borderRadius: "100%", display: "flex", alignItems: "center", justifyContent: "center", alignSelf: "center" }}
                         >
                           <HomeOutlinedIcon />
                         </Box>
-                        <Box flexGrow="1">
-                          <Box display="flex" justifyContent="space-between">
+                        <Box sx={{ flexGrow: "1" }}>
+                          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                             <Box>
                               <Typography component="p">{category}</Typography>
                               <Typography component="p">{budget}</Typography>
@@ -209,10 +177,7 @@ export const CreateBudget = () => {
                               variant="filled"
                             />
                           </Box>
-                          <Box
-                            display="flex"
-                            gap="0.5rem"
-                            justifyContent="flex-end"
+                          <Box sx={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}
                           >
                             <Button
                               sx={{ minWidth: "auto", padding: 0 }}
@@ -239,7 +204,7 @@ export const CreateBudget = () => {
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (
               <>
-                <FormActions<BudgetFormState>
+                <FormActions
                   submitBtnLabel="Create Budget"
                   cancelBtnClick={cancelHandler}
                   disabled={!canSubmit}

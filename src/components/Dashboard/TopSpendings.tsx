@@ -19,7 +19,7 @@ export const TopSpendings = () => {
           borderRadius: "10px",
         }}
       >
-        <Typography component="h5" variant="h5" paddingLeft="1rem">
+        <Typography component="h5" variant="h5" sx={{ pl: 2 }}>
           Top Spendings
         </Typography>
         {topSpendings.map((expense, id) => (
@@ -27,10 +27,7 @@ export const TopSpendings = () => {
             <ListItem alignItems="flex-start">
               <ListItemText
                 primary={
-                  <Box
-                    display="flex"
-                    justifyContent="space-between"
-                    alignItems="center"
+                  <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
                   >
                     <Typography
                       component="span"

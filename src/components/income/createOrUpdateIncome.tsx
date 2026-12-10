@@ -259,7 +259,7 @@ const IncomeForm = ({
             selector={(state) => [state.canSubmit, state.isSubmitting]}
             children={([canSubmit, isSubmitting]) => (
               <>
-                <FormActions<IncomeFormState>
+                <FormActions
                   submitBtnLabel="Create Income"
                   cancelBtnClick={cancelHandler}
                   disabled={!canSubmit}

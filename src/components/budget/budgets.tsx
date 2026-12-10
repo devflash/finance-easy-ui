@@ -52,7 +52,7 @@ const columns: Column<IBudget>[] = [
 ];
 
 export const Budgets = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   const { data } = useSearchBudgets(searchParams);
 
